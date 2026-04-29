@@ -15,6 +15,6 @@ if (ini_get("session.use_cookies")) {
 }
 
 // Redirect to idle screen
-header("Location: /TESDA-ATTENDANCE/html/IDLE_home.html");
+header("Location: /TESDA-ATTENDANCE/html/index.html");
 exit();
 ?>

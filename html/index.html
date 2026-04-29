@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TESDA Attendance System</title>
+  <link rel="stylesheet" href="../css/first_style.css">
+  <style>
+    /* Additional inline styles for better transitions */
+    .hidden {
+      display: none !important;
+    }
+    
+    #idleScreen {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Idle Screen -->
+  <div id="idleScreen">
+    <img src="../Assets/Tesdadlsulogo.jpg" alt="TESDA Logo" class="logo">
+    <p>Click anywhere to continue</p>
+  </div>
+
+  <!-- Login + Register Screen -->
+  <div id="loginScreen" class="hidden">
+    <div class="auth-wrapper">
+
+     <!-- Login Form -->
+<div class="form-container login-view">
+    <img src="../Assets/Tesdadlsulogo.jpg" alt="TESDA Logo" class="logo">
+    <h2>Login</h2>
+    <form>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <p>Don't have an account? <span class="register-trigger">Register</span></p>
+    </form>
+</div>
+
+      <!-- Register Form - DYNAMIC DROPDOWNS -->
+      <div class="form-container register-view hidden">
+        <!-- Back Arrow -->
+        <span class="back-arrow login-trigger">&#8592;</span>
+
+        <img src="../Assets/Tesdadlsulogo.jpg" alt="TESDA Logo" class="logo">
+        <h2>Register</h2>
+        <form>
+          <input type="text" name="full_name" placeholder="Full Name" required>
+
+          <!-- Advisor Dropdown - Will be populated by JavaScript -->
+          <select name="advisor" id="advisor-dropdown" required>
+            <option value="" disabled selected>Loading advisors...</option>
+          </select>
+
+          <!-- Position Dropdown - Will be populated by JavaScript -->
+          <select name="position" id="position-dropdown" required>
+            <option value="" disabled selected>Loading positions...</option>
+          </select>
+
+          <!-- School Dropdown - Will be populated by JavaScript -->
+          <select name="school" id="school-dropdown" required>
+            <option value="" disabled selected>Loading schools...</option>
+          </select>
+
+          <input type="email" name="email" placeholder="Email" required>
+          <input type="password" name="password" placeholder="Password" required>
+          <button type="submit">Submit</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../Javascript/first.js"></script>
+</body>
+</html>
