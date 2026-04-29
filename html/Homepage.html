@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJT Record · User Dashboard</title>
+    <!-- Font Awesome 6 for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Link to external CSS -->
+    <link rel="stylesheet" href="../css/Homepagedesign.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <div class="top-bar">
+            <div class="logo-container">
+                <img src="../Assets/Tesdadlsulogo.jpg" alt="DLSU-D TESDA Logo" 
+                     onerror="this.onerror=null; this.src='https://via.placeholder.com/60x60/1e4a2f/ffffff?text=DLSU'">
+                <div class="title-section">
+                    <h1>Profiling and Schedule Management System</h1>
+                    <div class="subhead">
+                        <i class="fas fa-university"></i> TESDA Students - De La Salle University-Dasmariñas
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Welcome Message -->
+        <div class="welcome-container">
+            <div class="welcome-message">
+                <i class="fas fa-hand-wave"></i> Welcome, <span id="username-display">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Main Content with Sidebar -->
+        <div class="content-panel">
+            <!-- Sidebar Navigation -->
+            <div class="sidebar">
+                <div class="user-profile-mini">
+                    <i class="fas fa-user-circle"></i>
+                    <span id="sidebar-username">Loading...</span>
+                </div>
+                <ul>
+                    <li class="active" data-page="home">
+                        <i class="fas fa-home"></i> Home
+                    </li>
+                    <li data-page="profile">
+                        <i class="fas fa-id-card"></i> Profile
+                    </li>
+                    <li data-page="attendance-time">
+                        <i class="fas fa-clock"></i> Attendance/Time
+                    </li>
+                    <li data-page="schedule">
+                        <i class="fas fa-calendar-alt"></i> Schedule
+                    </li>
+                    <li data-page="requirements">
+                        <i class="fas fa-upload"></i> Requirements
+                    </li>
+                    <li data-page="supervisor">
+                        <i class="fas fa-user-tie"></i> Supervisor
+                    </li>
+                    <li class="logout-item" data-page="logout">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                    </li>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Main Dashboard Content - WITH ALL SECTIONS -->
+            <div class="main-content">
+                <!-- Username Dashboard Title -->
+                <div class="dashboard-title">
+                    <h2 id="dashboard-title">Loading..., Dashboard</h2>
+                </div>
+
+                <!-- HOME SECTION (visible by default) -->
+                <div id="home-content" class="content-section">
+                    <!-- OJT Summary Cards -->
+                    <div class="summary-row">
+                        <div class="summary-card">
+                            <div class="label">Required Hours</div>
+                            <div class="hours" id="required-hours">500 <small>hrs</small></div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="label">Completed Hours</div>
+                            <div class="hours" id="completed-hours">0 <small>hrs</small></div>
+                        </div>
+                        <div class="summary-card">
+                            <div class="label">Remaining Hours</div>
+                            <div class="hours" id="remaining-hours">500 <small>hrs</small></div>
+                        </div>
+                    </div>
+
+                    <!-- Attendance Summary Cards -->
+                    <div class="attendance-summary">
+                        <div class="summary-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>Total Days</h3>
+                            <p id="total-days-worked">0</p>
+                        </div>
+                        <div class="summary-card">
+                            <i class="fas fa-clock"></i>
+                            <h3>Total Hours</h3>
+                            <p id="total-hours-rendered">0 hrs</p>
+                        </div>
+                        <div class="summary-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Attendance Rate</h3>
+                            <p id="attendance-rate">0%</p>
+                        </div>
+                        <div class="summary-card">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <h3>Late Days</h3>
+                            <p id="late-count">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action Section -->
+                    <div class="quick-action-section">
+                        <div class="quick-title">
+                            <i class="fas fa-bolt"></i> Quick Action
+                        </div>
+                        <div class="quick-checkboxes" id="quick-actions">
+                            <!-- Will be populated dynamically -->
+                            <label class="checkbox-item">
+                                <input type="checkbox"> Loading...
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Recent Records Table -->
+                    <div class="recent-header">
+                        <h3><i class="far fa-list-alt"></i> Recent Attendance Records</h3>
+                    </div>
+
+                    <table class="records-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time In</th>
+                                <th>Time Out</th>
+                                <th>Hours</th>
+                                <th>Status</th>
+                            </thead>
+                        <tbody id="recent-records">
+                            <tr>
+                                <td colspan="5" style="text-align: center;">Loading records...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- SCHEDULE SECTION (hidden by default) -->
+                <div id="schedule-content" class="content-section" style="display: none;">
+                    <div class="schedule-view">
+                        <!-- Assignment Card -->
+                        <div class="assignment-card">
+                            <h2><i class="fas fa-briefcase"></i> Current Assignment</h2>
+                            <div class="assignment-grid">
+                                <div class="assignment-item">
+                                    <span class="label">Work Days</span>
+                                    <span class="value" id="schedule-work-days">5 days</span>
+                                </div>
+                                <div class="assignment-item">
+                                    <span class="label">Assigned Company</span>
+                                    <span class="value" id="schedule-assigned-company">DTAC</span>
+                                </div>
+                                <div class="assignment-item">
+                                    <span class="label">Position</span>
+                                    <span class="value" id="schedule-position">Graphic Designer</span>
+                                </div>
+                                <div class="assignment-item">
+                                    <span class="label">Supervisor</span>
+                                    <span class="value" id="schedule-supervisor">Sir Jude Matthew</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Calendar Section -->
+                        <div class="calendar-card">
+                            <div class="calendar-header">
+                                <h2><i class="fas fa-calendar-alt"></i> <span id="calendar-title">February 2026</span></h2>
+                                <div class="calendar-nav">
+                                    <button class="nav-btn" id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                                    <span class="current-month" id="current-month">February 2026</span>
+                                    <button class="nav-btn" id="next-month"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- Calendar Grid -->
+                            <div class="calendar-grid">
+                                <div class="calendar-weekdays">
+                                    <span>Mon</span>
+                                    <span>Tue</span>
+                                    <span>Wed</span>
+                                    <span>Thu</span>
+                                    <span>Fri</span>
+                                    <span>Sat</span>
+                                    <span>Sun</span>
+                                </div>
+                                <div class="calendar-days" id="calendar-days">
+                                    <!-- Generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Weekly Schedule Table -->
+                        <div class="schedule-table-card">
+                            <h2><i class="fas fa-table"></i> Weekly Shift Details</h2>
+                            <div class="table-responsive">
+                                <table class="schedule-table">
+                                    <thead>
+                                        32<tr>
+                                            <th>Day</th>
+                                            <th>Date</th>
+                                            <th>Time</th>
+                                            <th>Shift</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="weekly-schedule-body">
+                                        <tr>
+                                            <td colspan="5" class="loading-row">Loading schedule...</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PROFILE SECTION (hidden by default) -->
+                <div id="profile-content" class="content-section" style="display: none;">
+                    <div class="profile-view">
+                        <div class="profile-card">
+                            <h3><i class="fas fa-user-circle"></i> User Profile</h3>
+                            <div class="profile-info">
+                                <p><strong>Full Name:</strong> <span id="profile-fullname">Loading...</span></p>
+                                <p><strong>Email:</strong> <span id="profile-email">Loading...</span></p>
+                                <p><strong>School:</strong> <span id="profile-school">Loading...</span></p>
+                                <p><strong>Position:</strong> <span id="profile-position">Loading...</span></p>
+                                <p><strong>Supervisor:</strong> <span id="profile-supervisor">Loading...</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ATTENDANCE/TIME SECTION (enhanced - WITHOUT EXPORT BUTTONS) -->
+                <div id="attendance-content" class="content-section" style="display: none;">
+                    <div class="attendance-view">
+                        <!-- Today's Status Card -->
+                        <div class="today-status-card">
+                            <h3><i class="fas fa-calendar-day"></i> Today's Status</h3>
+                            <div id="today-status-message">
+                                <span class="status-not-started">⏰ Not yet timed in</span>
+                            </div>
+                        </div>
+
+                        <!-- Attendance Action Card -->
+                        <div class="attendance-card">
+                            <h3><i class="fas fa-clock"></i> Record Attendance</h3>
+
+                            <div class="attendance-actions">
+                                <button id="time-in-btn" class="time-btn time-in" onclick="recordAttendance('time_in')">
+                                    <i class="fas fa-sign-in-alt"></i> Time In
+                                </button>
+
+                                <button id="time-out-btn" class="time-btn time-out" onclick="recordAttendance('time_out')" disabled>
+                                    <i class="fas fa-sign-out-alt"></i> Time Out
+                                </button>
+                            </div>
+
+                            <div class="attendance-status">
+                                <p id="attendance-status-text">Click Time In to start your day</p>
+                            </div>
+                        </div>
+
+                        <!-- Attendance Summary Mini Cards -->
+                        <div class="attendance-summary-mini">
+                            <div class="summary-mini-card">
+                                <i class="fas fa-calendar-week"></i>
+                                <div>
+                                    <small>Days Worked</small>
+                                    <strong id="att-days-worked">0</strong>
+                                </div>
+                            </div>
+                            <div class="summary-mini-card">
+                                <i class="fas fa-hourglass-half"></i>
+                                <div>
+                                    <small>Total Hours</small>
+                                    <strong id="att-total-hours">0</strong>
+                                </div>
+                            </div>
+                            <div class="summary-mini-card">
+                                <i class="fas fa-chart-simple"></i>
+                                <div>
+                                    <small>On Time</small>
+                                    <strong id="att-ontime-count">0</strong>
+                                </div>
+                            </div>
+                            <div class="summary-mini-card">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <small>Late Days</small>
+                                    <strong id="att-late-count">0</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Attendance Logs (NO EXPORT BUTTONS) -->
+                        <div class="attendance-logs-card">
+                            <h3><i class="fas fa-list"></i> Attendance History</h3>
+
+                            <div class="table-responsive">
+                                <table class="attendance-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date</th>
+                                            <th>Day</th>
+                                            <th>Time In</th>
+                                            <th>Time Out</th>
+                                            <th>Hours</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="attendance-logs-body">
+                                        <tr>
+                                            <td colspan="6" style="text-align:center;">
+                                                <i class="fas fa-spinner fa-spin"></i> Loading attendance logs...
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REQUIREMENTS SECTION (hidden by default) -->
+                <div id="requirements-content" class="content-section" style="display: none;">
+                    <div class="requirements-view">
+                        <div class="requirements-card">
+                            <h3><i class="fas fa-upload"></i> Requirements</h3>
+                            <p>Requirements and file uploads will be loaded here...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUPERVISOR SECTION (hidden by default) -->
+                <div id="supervisor-content" class="content-section" style="display: none;">
+                    <div class="supervisor-view">
+                        <div class="supervisor-card">
+                            <h3><i class="fas fa-user-tie"></i> Supervisor Information</h3>
+                            <div class="supervisor-info">
+                                <p><strong>Name:</strong> <span id="supervisor-name">Loading...</span></p>
+                                <p><strong>Position:</strong> <span id="supervisor-position">Loading...</span></p>
+                                <p><strong>Email:</strong> <span id="supervisor-email">Loading...</span></p>
+                                <p><strong>Contact:</strong> <span id="supervisor-contact">Loading...</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar with ENG, US, Time, Date -->
+        <div class="bottom-bar">
+            <div class="bottom-bar-left">
+                <span class="lang-item active">ENG</span>
+                <span class="lang-item">US</span>
+            </div>
+            <div class="bottom-bar-right">
+                <span class="time-display"><i class="far fa-clock"></i> <span id="live-time">5:57 pm</span></span>
+                <span class="date-display"><i class="far fa-calendar-alt"></i> <span id="live-date">23/02/2026</span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../Javascript/Homepage.js"></script>
+</body>
+</html>

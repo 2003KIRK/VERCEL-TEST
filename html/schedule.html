@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OJT · Schedule</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Separate CSS for schedule -->
+    <link rel="stylesheet" href="../css/schedule.css">
+    
+    <!-- ULTIMATE FIX - FORCE TEXT ON TOP, NUMBER BELOW -->
+    <style>
+        /* ===== CRITICAL FIX - OVERRIDE ANY EXISTING STYLES ===== */
+        .calendar-day {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+            padding: 8px 4px !important;
+            border-radius: 12px !important;
+        }
+        
+        .calendar-day .work-type-label {
+            display: block !important;
+            font-size: 0.8rem !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.5px !important;
+            padding: 4px 8px !important;
+            border-radius: 20px !important;
+            background: rgba(255, 255, 255, 0.2) !important;
+            margin-bottom: 8px !important;
+            order: 1 !important;
+            width: auto !important;
+            max-width: 90% !important;
+        }
+        
+        .calendar-day .day-number {
+            display: block !important;
+            font-size: 1.8rem !important;
+            font-weight: 700 !important;
+            line-height: 1.2 !important;
+            order: 2 !important;
+            width: 100% !important;
+        }
+        
+        /* Ensure colors are applied correctly */
+        .calendar-day.onsite {
+            background-color: #2e7d32 !important;
+        }
+        .calendar-day.onsite .work-type-label,
+        .calendar-day.onsite .day-number {
+            color: white !important;
+        }
+        
+        .calendar-day.wfh {
+            background-color: #81c784 !important;
+        }
+        .calendar-day.wfh .work-type-label,
+        .calendar-day.wfh .day-number {
+            color: #1a4a2a !important;
+        }
+        
+        .calendar-day.rest {
+            background-color: #9e9e9e !important;
+        }
+        .calendar-day.rest .work-type-label,
+        .calendar-day.rest .day-number {
+            color: white !important;
+        }
+        
+        .calendar-day.weekend {
+            background-color: #f5f5f5 !important;
+        }
+        .calendar-day.weekend .work-type-label,
+        .calendar-day.weekend .day-number {
+            color: #9e9e9e !important;
+        }
+        
+        .calendar-day.today {
+            border: 3px solid #ffd700 !important;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.5) !important;
+        }
+        
+        /* Empty days */
+        .calendar-day.empty {
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+        }
+        
+        /* Debug border - remove after fixing */
+        .calendar-day {
+            border: 1px solid rgba(255, 0, 0, 0.2) !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="schedule-container">
+        <!-- Header -->
+        <div class="schedule-header">
+            <div class="header-left">
+                <a href="Homepage.html" class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <img src="../Assets/Tesdadlsulogo.jpg" alt="TESDA Logo" class="logo">
+                <div class="header-title">
+                    <h1>OJT RECORD MANAGEMENT SYSTEM</h1>
+                    <p>TESDA Students - De La Salle University-Dasmariñas</p>
+                </div>
+            </div>
+            <div class="user-badge">
+                <i class="fas fa-user-circle"></i>
+                <span id="username-header">Loading...</span>
+            </div>
+        </div>
+
+        <!-- Schedule Content -->
+        <div class="schedule-content">
+            <!-- Assignment Card -->
+            <div class="assignment-card">
+                <h2><i class="fas fa-briefcase"></i> Current Assignment</h2>
+                <div class="assignment-grid">
+                    <div class="assignment-item">
+                        <span class="label">Work Days</span>
+                        <span class="value" id="work-days">5 days</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span class="label">Assigned Company</span>
+                        <span class="value" id="assigned-company">DTAC</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span class="label">Position</span>
+                        <span class="value" id="position">Graphic Designer</span>
+                    </div>
+                    <div class="assignment-item">
+                        <span class="label">Supervisor</span>
+                        <span class="value" id="supervisor">Sir Jude Matthew</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Section -->
+            <div class="calendar-card">
+                <div class="calendar-header">
+                    <h2><i class="fas fa-calendar-alt"></i> <span id="current-month-display">February 2026</span></h2>
+                    <div class="calendar-nav">
+                        <button class="nav-btn" id="prev-month"><i class="fas fa-chevron-left"></i></button>
+                        <span class="current-month" id="month-display">February 2026</span>
+                        <button class="nav-btn" id="next-month"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div class="calendar-grid">
+                    <div class="calendar-weekdays">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                    </div>
+                    <div class="calendar-days" id="calendar-days">
+                        <!-- Generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Schedule Table -->
+            <div class="schedule-table-card">
+                <h2><i class="fas fa-table"></i> Weekly Shift Details - <span id="schedule-month">February 2026</span></h2>
+                <div class="table-responsive">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Day</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Work Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="weekly-schedule-body">
+                            <tr>
+                                <td colspan="5" class="loading-row">Loading schedule...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="../Javascript/schedule.js"></script>
+</body>
+</html>
